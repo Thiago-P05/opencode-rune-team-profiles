@@ -1,0 +1,4 @@
+id = "zz-console-probe"
+name = "Console probe"
+version = "0.0.1"
+contract = "1.13"

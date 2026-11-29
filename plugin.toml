@@ -1,0 +1,5 @@
+id = "team-profiles-rune"
+name = "Team Profiles"
+version = "1.0.0"
+contract = "1.13"
+description = "Perfiles de agentes compartidos con /team de la terminal: ver, crear y editar."

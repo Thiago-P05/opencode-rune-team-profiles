@@ -1,0 +1,9 @@
+Team Profiles para OpenCode Rune
+
+Incluye código derivado de Team-Profiles, Copyright (c) Thiago-P05,
+distribuido bajo la licencia MIT incluida en LICENSE. En particular,
+bridge/sdd.js incorpora la lógica canónica de Team-Profiles, y el puente
+reutiliza sus formatos, validación y nombres de agentes.
+
+El plugin integra las API de OpenCode Rune (anomalyco/opencode-rune).
+No incluye definiciones de agentes de profile-team-agents.

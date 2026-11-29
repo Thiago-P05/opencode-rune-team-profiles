@@ -1,0 +1,6 @@
+node_modules/
+*.png
+.DS_Store
+fixtures/
+.tmp/
+tmp/
