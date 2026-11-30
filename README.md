@@ -4,6 +4,12 @@
 
 **No hace:** activar, renombrar o eliminar perfiles, ni indicar cuál está activo. Esas operaciones siguen en `/team` de la terminal. El catálogo de modelos y agentes proviene del servidor local de OpenCode; el plugin no instala los agentes.
 
+## Capturas
+
+| Perfiles | Detalle |
+|---|---|
+| ![Lista de perfiles compartidos](docs/images/team-list.png) | ![Detalle de un perfil](docs/images/team-detail.png) |
+
 ## Requisitos
 
 - OpenCode Rune compatible con el contrato de plugin indicado en `plugin.toml`.
