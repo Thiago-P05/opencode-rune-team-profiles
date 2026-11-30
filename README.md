@@ -2,6 +2,16 @@
 
 `/team` abre un diálogo nativo de Rune para ver, crear y editar perfiles de agentes compartidos con Team-Profiles de la terminal. Permite partir de la configuración actual, de otro perfil o desde cero. Guardar un perfil no lo activa.
 
+## Repos de la familia
+
+| Superficie | Perfiles de agentes | Memoria (Engram) | Datos de agentes |
+|---|---|---|---|
+| OpenCode Rune (app) | [opencode-rune-team-profiles](https://github.com/Thiago-P05/opencode-rune-team-profiles) | [opencode-rune-engram-memory](https://github.com/Thiago-P05/opencode-rune-engram-memory) | — |
+| OpenCode terminal (CLI/TUI) | [opencode-team-profiles](https://github.com/Thiago-P05/opencode-team-profiles) | [opencode-engram-memory](https://github.com/Thiago-P05/opencode-engram-memory) | [opencode-agent-definitions](https://github.com/Thiago-P05/opencode-agent-definitions) |
+
+Cada plugin es independiente: instalá solo el de la superficie que uses.
+
+
 **No hace:** activar, renombrar o eliminar perfiles, ni indicar cuál está activo. Esas operaciones siguen en `/team` de la terminal. El catálogo de modelos y agentes proviene del servidor local de OpenCode; el plugin no instala los agentes.
 
 ## Capturas
