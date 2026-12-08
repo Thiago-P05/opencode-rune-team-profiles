@@ -177,7 +177,7 @@ function prepare(name, mode) {
   const profiles = path.join(base, 'profiles')
   fs.mkdirSync(plugin, { recursive: true })
   for (const file of fs.readdirSync(SOURCE)) {
-    if (file.endsWith('.luau') || file === 'plugin.toml') fs.copyFileSync(path.join(SOURCE, file), path.join(plugin, file))
+    if (file.endsWith('.js') || file === 'plugin.toml') fs.copyFileSync(path.join(SOURCE, file), path.join(plugin, file))
   }
   fs.cpSync(path.join(SOURCE, 'bridge'), path.join(plugin, 'bridge'), { recursive: true })
   fs.cpSync(path.join(__dirname, 'console-probe'), path.join(plugins, 'zz-console-probe'), { recursive: true })
@@ -188,16 +188,16 @@ function prepare(name, mode) {
     fs.writeFileSync(target, text.replace(from, to))
   }
   // Windows tests exercise the default fallback; elsewhere the scratch location is explicit.
-  if (process.platform !== 'win32') patch('config.luau', 'pluginDir = nil :: string?,', `pluginDir = ${JSON.stringify(plugin.replaceAll('\\', '/'))} :: string?,`)
+  if (process.platform !== 'win32') patch('config.js', 'pluginDir: null,', `pluginDir: ${JSON.stringify(plugin.replaceAll('\\', '/'))},`)
   if (mode === 'real') return { base, plugins, profiles, appdata }
-  patch('config.luau', 'profileDir = nil :: string?,', `profileDir = ${JSON.stringify(profiles.replaceAll('\\', '/'))} :: string?,`)
-  if (mode === 'bad-bridge') patch('config.luau', 'bridge = nil :: string?,', 'bridge = "C:/no/such/cli.js" :: string?,')
+  patch('config.js', 'profileDir: null,', `profileDir: ${JSON.stringify(profiles.replaceAll('\\', '/'))},`)
+  if (mode === 'bad-bridge') patch('config.js', 'bridge: null,', 'bridge: "C:/no/such/cli.js",')
   // Without the stand-in the fixture window has no server: the app's own model list only.
   if (name !== 'offline') {
-    let stub = fs.readFileSync(path.join(__dirname, 'canned.luau'), 'utf8')
-    if (mode === 'catalog-fail') stub = stub.replace('local FAIL = false', 'local FAIL = true')
-    fs.writeFileSync(path.join(plugin, 'canned.luau'), stub)
-    patch('init.luau', 'Server = ctx:GetService("Server"),', 'Server = require("@self/canned") :: any,')
+    let stub = fs.readFileSync(path.join(__dirname, 'canned.js'), 'utf8')
+    if (mode === 'catalog-fail') stub = stub.replace('const FAIL = false', 'const FAIL = true')
+    fs.writeFileSync(path.join(plugin, 'canned.js'), stub)
+    patch('init.js', 'Server: ctx.GetService("Server"),', 'Server: require("./canned"),')
   }
   if (mode !== 'empty') {
     const set = (agents, model, variant) => Object.fromEntries(agents.map((a) => [a, { model, variant }]))
